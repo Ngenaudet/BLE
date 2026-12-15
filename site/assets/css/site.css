@@ -1,0 +1,27 @@
+/* Styles de base du site Stellie (les styles par section sont dans le HTML et pages.css) */
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fffaf7; font-family: var(--font-body); color: #24142b; text-wrap: pretty; }
+a { color: #552565; text-underline-offset: 3px; }
+a:hover { color: #7b3a8f; }
+input, select, textarea, button { font: inherit; }
+img { max-width: 100%; }
+
+/* Conteneur de page : 1440px max, marge intérieure autour des cartes arrondies */
+.site { width: 100%; max-width: 1440px; margin: 0 auto; padding: 20px; box-sizing: border-box; position: relative; overflow-x: clip; }
+
+/* Visibilité desktop / mobile (bascule à 900px, comme la maquette) */
+.only-mobile { display: none !important; }
+.is-hidden { display: none !important; }
+@media (max-width: 899px) {
+  .site { padding: 8px; }
+  .only-desktop { display: none !important; }
+  .only-mobile:not(.is-hidden) { display: contents !important; }
+}
+
+/* Emplacements photo */
+.slot-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot-empty { width: 100%; height: 100%; min-height: inherit; background: linear-gradient(135deg, #3d2347, #552565); }
+
+/* Focus clavier visible */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #e3c08f; outline-offset: 2px; }
+.field-error { box-shadow: inset 0 0 0 2px #b3261e !important; }
